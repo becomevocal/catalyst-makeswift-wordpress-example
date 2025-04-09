@@ -56,7 +56,6 @@ function wishlistItemsTransformer(
   pt?: ExistingResultType<typeof getTranslations>,
 ): WishlistItem[] {
   return removeEdgesAndNodes(wishlistItems).map((rawItem) => {
-
     // Transform the raw item to match the expected type
     const item = {
       entityId: rawItem.entityId, // Provide a default value if undefined
@@ -78,18 +77,18 @@ function wishlistItemsTransformer(
     };
 
     return {
-    itemId: item.entityId.toString(),
-    productId: item.productEntityId.toString(),
-    variantId: item.variantEntityId?.toString() ?? undefined,
-    callToAction: pt
-      ? {
-          label: getCtaLabel(item.product, pt),
-          disabled: getCtaDisabled(item.product),
-        }
-      : undefined,
-    product: singleProductCardTransformer(item.product, formatter),
-  }
-});
+      itemId: item.entityId.toString(),
+      productId: item.productEntityId.toString(),
+      variantId: item.variantEntityId?.toString() ?? undefined,
+      callToAction: pt
+        ? {
+            label: getCtaLabel(item.product, pt),
+            disabled: getCtaDisabled(item.product),
+          }
+        : undefined,
+      product: singleProductCardTransformer(item.product, formatter),
+    };
+  });
 }
 
 function wishlistTransformer(
@@ -124,7 +123,10 @@ export const wishlistsTransformer = (
   t: ExistingResultType<typeof getTranslations>,
   formatter: ExistingResultType<typeof getFormatter>,
 ): Wishlist[] =>
-  removeEdgesAndNodes(wishlists).map((wishlist: ResultOf<typeof WishlistFragment | typeof WishlistPaginatedItemsFragment>) => wishlistTransformer(wishlist, t, formatter));
+  removeEdgesAndNodes(wishlists).map(
+    (wishlist: ResultOf<typeof WishlistFragment | typeof WishlistPaginatedItemsFragment>) =>
+      wishlistTransformer(wishlist, t, formatter),
+  );
 
 export const wishlistDetailsTransformer = (
   wishlist: ResultOf<typeof WishlistPaginatedItemsFragment>,

@@ -1,3 +1,42 @@
+
+
+## WordPress <> Makeswift integration example
+
+This is a variant of Catalyst + Makeswift that includes Post List and Post Detail components that can be used to visually design the site with WordPress content.
+
+### Environment variables
+
+There are two new .env variables to set on top of the regular Catalyst setup:
+
+** WordPress GraphQL API endpoint **
+*Requires the WPGraphQL plugin*
+WORDPRESS_API_URL=https://your-domain.com/graphql
+
+** WordPress post to use when editing the template in Makeswift**
+DEFAULT_POST_SLUG=slug-to-use
+
+### Next.js Config
+
+Since images in the posts will be coming from your WordPress domain, you need to tell Next.js to allow that domain as a remote source in `core/next.config.ts`.
+
+To do this, update the `your-domain.com` placeholder value in the `remotePatterns` array.
+
+### Routes & Components
+
+There is a new route at `core/app/[locale]/(default)/visual-blog/[blogSlug]` that is mapped to a `visual-blog/__template__` page in Makeswift. You can visually edit the page layout with the following components:
+- Post Title
+- Post Author
+- Post Featured Image
+- Post Content
+- Post Breadcrumbs
+- Post Debug (for viewing api response)
+
+There is also a Post Feed component that can be used on any page in Makeswift.
+
+Outside the route, the components and API integration into WordPress are located at `core/integrations/_wordpress`.
+
+![-----------------------------------------------------](https://storage.googleapis.com/bigcommerce-developers/images/catalyst_readme_hr.png)
+
 <a href="https://catalyst.dev" target="_blank" rel="noopener norerrer">
   <img src="https://storage.googleapis.com/bigcommerce-developers/images/catalyst_readme_banner.png" alt="Catalyst for Composable Commerce Image Banner" title="Catalyst">
 </a>

@@ -49,3 +49,5 @@ runtime.registerComponent(() => null, {
   hidden: true,
   props: {},
 });
+
+import '~/integrations/_wordpress/wordpress.makeswift';

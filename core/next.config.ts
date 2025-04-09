@@ -31,6 +31,17 @@ export default async (): Promise<NextConfig> => {
       optimizePackageImports: ['@icons-pack/react-simple-icons'],
       ppr: 'incremental',
     },
+    images: {
+      remotePatterns: [
+        {
+          protocol: 'https',
+          hostname: 'your-domain.com',
+          port: '',
+          pathname: '**',
+          search: '',
+        },
+      ]
+    },
     typescript: {
       ignoreBuildErrors: !!process.env.CI,
     },
